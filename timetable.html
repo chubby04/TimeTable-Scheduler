@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Class Timetable</title>
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+      text-align: left;
+    }
+    .buttons {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Class Timetable</h1>
+  <form method="post" action="/save_timetable">
+    {% csrf_token %}
+    <!-- Your timetable form fields go here -->
+
+    <table id="timetable">
+      <thead>
+        <tr>
+          <th>Start Time</th>
+          <th>End Time</th>
+          <th>Course Name</th>
+          <th>Day</th>
+          <th>Instructor</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for timetable in timetables %}
+        <tr>
+          <td>{{ timetable.Timestart }}</td>
+          <td>{{ timetable.TimeEnd }}</td>
+          <td>{{ timetable.CourseName }}</td>
+          <td>{{ timetable.Day }}</td>
+          <td>{{ timetable.Instructor }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="buttons">
+      <button type="submit">Save</button>
+      <button type="button" onclick="printTimetable()">Print Timetable</button>
+    </div>
+  </form>
+
+  <script>
+    function printTimetable() {
+      var divToPrint = document.getElementById('timetable');
+      var newWin = window.open('', 'Print-Window');
+      newWin.document.open();
+      newWin.document.write('<html><body onload="window.print()">' + divToPrint.outerHTML + '</body></html>');
+      newWin.document.close();
+      setTimeout(function() { newWin.close(); }, 10);
+    }
+  </script>
+</body>
+</html>
